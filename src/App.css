@@ -5,38 +5,68 @@
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+body {
+  background-color: #1a1a1a; /* Fondo oscuro rockero */
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  margin: 0;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+h1 {
+  font-size: 3em;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  text-shadow: 0 0 10px #ff0055; /* Efecto neón */
+  margin-bottom: 40px;
+}
+
+/* El Contenedor del Muro */
+.rock-wall-layout {
+  display: flex;
+  flex-wrap: nowrap; /* Mantener en una fila */
+  justify-content: center;
+  align-items: stretch; /* Que todos tengan la misma altura */
+  gap: 20px; /* Espacio entre las cajas */
+  margin-bottom: 30px;
+}
+
+.zona {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* Estilos para el Reproductor para evitar saltos de línea */
+.reproductor-container {
+  width: 280px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.reproductor-container h3 {
+  font-size: 1rem;
+  margin: 0 0 15px 0;
+}
+
+.estado-musica {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.85rem;
+}
+
+/* Responsive: en pantallas pequeñas, apilar verticalmente */
+@media (max-width: 800px) {
+  .rock-wall-layout {
+    flex-wrap: wrap;
   }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
 }
